@@ -12,6 +12,8 @@ services:
       - XAUTHORITY=/tmp/.docker.xauth
       - QT_QUICK_BACKEND=software
       - QT_LOGGING_RULES=*.debug=false;qt.qpa.*=false
+      - NVIDIA_VISIBLE_DEVICES=all
+      - NVIDIA_DRIVER_CAPABILITIES=all
 
     volumes:
       - /tmp/.X11-unix:/tmp/.X11-unix:ro
@@ -23,6 +25,15 @@ services:
 
     devices:
       - /dev/dri:/dev/dri
+
+    deploy:                         # add this block
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all            # or set to 1 for a single GPU
+              capabilities: [gpu]
+
 
     ipc: host
     shm_size: '256mb'

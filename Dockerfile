@@ -8,11 +8,11 @@ WORKDIR /root/
 ENV PATH="/opt/conda/bin:$PATH"
 RUN conda tos accept --override-channels --channel https://repo.anaconda.com/pkgs/main && \
     conda tos accept --override-channels --channel https://repo.anaconda.com/pkgs/r
-RUN conda create --name x-anylabeling-cpu python=3.12 -y
-ENV PATH="/opt/conda/envs/x-anylabeling-cpu/bin:$PATH"
+RUN conda create --name x-anylabeling-cu12 python=3.12 -y
+ENV PATH="/opt/conda/envs/x-anylabeling-cu12/bin:$PATH"
 RUN git clone https://github.com/CVHub520/X-AnyLabeling.git
 WORKDIR /root/X-AnyLabeling/
-RUN pip install -U uv && uv pip install --system -e ".[cpu]"
+RUN pip install -U uv && uv pip install --system -e ".[gpu]"
 # RUN apt update && apt install -y libgl1 libglib2.0-0 libxcb-xinerama0 libxcb-cursor0 && \
 #     libxkbcommon-x11-0 libfontconfig1 libegl1 libdbus-1-3 libxcb-icccm4 libxcb-image0 && \
 #     libxcb-keysyms1 libxcb-randr0 libxcb-render-util0 libxcb-shape0
