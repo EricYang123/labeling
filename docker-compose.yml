@@ -1,0 +1,30 @@
+services:
+  gui-app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    
+    image: xanylabelling:latest
+    container_name: xanylabelling
+
+    environment:
+      - DISPLAY=${DISPLAY}
+      - XAUTHORITY=/tmp/.docker.xauth
+      - QT_QUICK_BACKEND=software
+      - QT_LOGGING_RULES=*.debug=false;qt.qpa.*=false
+
+    volumes:
+      - /tmp/.X11-unix:/tmp/.X11-unix:ro
+      - /tmp/.docker.xauth:/tmp/.docker.xauth:ro
+      - /dev/shm:/dev/shm
+      - ./models:/root/models/
+      - ./images:/root/images
+      - ./output:/root/output
+
+    devices:
+      - /dev/dri:/dev/dri
+
+    ipc: host
+    shm_size: '256mb'
+    tty: true
+    stdin_open: true
